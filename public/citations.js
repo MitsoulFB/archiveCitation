@@ -1,1 +1,1 @@
-window.citationsArchive = [];
+window.citationsArchive = [{"auteur": "Albert Einstein", "citation": "La vie, c\u2019est comme une bicyclette, il faut avancer pour ne pas perdre l\u2019\u00e9quilibre."}, {"auteur": "Victor Hugo", "citation": "M\u00eame la nuit la plus sombre prendra fin et le soleil se l\u00e8vera."}, {"auteur": "Marie Curie", "citation": "Dans la vie, rien n\u2019est \u00e0 craindre, tout est \u00e0 comprendre."}];

@@ -8,7 +8,7 @@ docker compose exec -T db sh -ec '
     export MYSQL_PWD="$MARIADB_PASSWORD"
     exec mariadb-dump --user="$MARIADB_USER" --single-transaction --quick \
         --routines --events --triggers --hex-blob --order-by-primary \
-        --skip-comments "$MARIADB_DATABASE"
+        --skip-comments --ignore-table-data="$MARIADB_DATABASE.comptes" "$MARIADB_DATABASE"
 ' > "$tmp"
 test -s "$tmp"
 chmod 644 "$tmp"
