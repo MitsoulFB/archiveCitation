@@ -7,3 +7,31 @@ services:
       - "127.0.0.1:10003:80"
     volumes:
       - ./public:/usr/share/nginx/html:ro
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    env_file: db.env
+    environment:
+      MARIADB_DATABASE: archivecitation
+      MARIADB_USER: citation
+      MARIADB_ROOT_HOST: localhost
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PMA_HOST: db
+    ports:
+      - "127.0.0.1:10004:80"
+
+volumes:
+  database:
