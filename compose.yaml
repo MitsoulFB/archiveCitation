@@ -1,12 +1,15 @@
 name: archivecitation
 services:
   web:
-    image: nginx:alpine
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    env_file: web.env
     restart: unless-stopped
     ports:
       - "127.0.0.1:${SITE_PORT:-10003}:80"
     volumes:
-      - ./public:/usr/share/nginx/html:ro
+      - ./public:/var/www/html:ro
   db:
     image: mariadb:10.11
     restart: unless-stopped
