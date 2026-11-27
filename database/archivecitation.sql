@@ -10,42 +10,6 @@
 /*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 /*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-DROP TABLE IF EXISTS `archiveCitation`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `archiveCitation` (
-  `ID` int(11) NOT NULL AUTO_INCREMENT,
-  `AUTHOR` varchar(255) NOT NULL,
-  `CREATOR` varchar(255) NOT NULL,
-  `CITATION` text NOT NULL,
-  PRIMARY KEY (`ID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
-LOCK TABLES `archiveCitation` WRITE;
-/*!40000 ALTER TABLE `archiveCitation` DISABLE KEYS */;
-/*!40000 ALTER TABLE `archiveCitation` ENABLE KEYS */;
-UNLOCK TABLES;
-DROP TABLE IF EXISTS `comptes`;
-/*!40101 SET @saved_cs_client     = @@character_set_client */;
-/*!40101 SET character_set_client = utf8mb4 */;
-CREATE TABLE `comptes` (
-  `ID` int(11) NOT NULL AUTO_INCREMENT,
-  `id_compte` varchar(255) NOT NULL,
-  `psw_compte` varchar(255) NOT NULL,
-  `Nom` varchar(100) NOT NULL,
-  `Prenom` varchar(100) NOT NULL,
-  `pseudo` varchar(100) NOT NULL,
-  PRIMARY KEY (`ID`),
-  UNIQUE KEY `id_compte` (`id_compte`),
-  UNIQUE KEY `pseudo` (`pseudo`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-/*!40101 SET character_set_client = @saved_cs_client */;
-
-LOCK TABLES `comptes` WRITE;
-/*!40000 ALTER TABLE `comptes` DISABLE KEYS */;
-/*!40000 ALTER TABLE `comptes` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
