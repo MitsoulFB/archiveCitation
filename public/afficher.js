@@ -1,201 +1,156 @@
 
-/* =========================================
-   CONFIGURATION
-========================================= */
+const DELAI_FOND = 10000;
+const DELAI_CITATION = 15000;
 
-const DELAI_FOND = 10000;       // 10 secondes
-const DELAI_CITATION = 15000;   // 15 secondes
+// =====================================
+// FONDS D'ÉCRAN
+// =====================================
 
-const DOSSIER_FONDS = "./images/fonds/";
-
-const FONDS_ECRAN = [
-    "fond1.jpg",
-    "fond2.jpg",
-    "fond3.jpg",
-    "fond4.jpg",
-    "fond5.jpg",
-    "fond6.jpg",
-    "fond7.jpg",
-    "fond8.jpg"
+// Ajoute ici les nouveaux noms de photos
+const fonds = [
+    "images/fonds/fond1.jpg",
+    "images/fonds/fond2.jpg",
+    "images/fonds/fond3.jpg",
+    "images/fonds/fond4.jpg"
 ];
 
-/* =========================================
-   GESTION DES FONDS D'ÉCRAN
-========================================= */
-
-let indexFond = -1;
+let indexFond = 0;
 let coucheActive = 0;
-let couchesFonds = [];
+let couches = [];
 
-function initialiserFonds() {
-    const conteneur = document.getElementById("fond-ecran");
-
-    if (!conteneur || FONDS_ECRAN.length === 0) return;
-
-    conteneur.replaceChildren();
-
-    // Deux couches pour assurer un fondu fluide
-    for (let i = 0; i < 2; i++) {
-        const couche = document.createElement("div");
-        couche.className = "fond-couche";
-        conteneur.appendChild(couche);
-        couchesFonds.push(couche);
+function chargerFonds() {
+    // Mélange aléatoire
+    for (let i = fonds.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fonds[i], fonds[j]] = [fonds[j], fonds[i]];
     }
 
-    changerFond();
+    const conteneur = document.getElementById('fond-ecran');
 
+    couches = [
+        document.createElement('div'),
+        document.createElement('div')
+    ];
+
+    couches.forEach(couche => {
+        couche.className = 'fond-couche';
+        conteneur.appendChild(couche);
+    });
+
+    changerFond();
     setInterval(changerFond, DELAI_FOND);
 }
 
-function choisirFond() {
-    if (FONDS_ECRAN.length === 1) return 0;
-
-    let nouvelIndex;
-
-    do {
-        nouvelIndex = Math.floor(Math.random() * FONDS_ECRAN.length);
-    } while (nouvelIndex === indexFond);
-
-    return nouvelIndex;
-}
-
 function changerFond() {
-    if (couchesFonds.length !== 2) return;
-
-    indexFond = choisirFond();
+    if (!fonds.length) return;
 
     const prochaineCouche = 1 - coucheActive;
-    const element = couchesFonds[prochaineCouche];
-
-    // Préparation de la nouvelle image
-    element.classList.remove("active");
-    element.style.backgroundImage =
-        `url("${DOSSIER_FONDS}${FONDS_ECRAN[indexFond]}")`;
-
-    // Préchargement avant affichage
     const image = new Image();
 
     image.onload = () => {
-        element.classList.add("active");
+        couches[prochaineCouche].style.backgroundImage =
+            `url("${image.src}")`;
+
+        couches[prochaineCouche].classList.add('active');
+        couches[coucheActive].classList.remove('active');
+
         coucheActive = prochaineCouche;
+        indexFond = (indexFond + 1) % fonds.length;
     };
 
     image.onerror = () => {
-        console.warn("Impossible de charger le fond :", FONDS_ECRAN[indexFond]);
+        console.error("Image introuvable :", fonds[indexFond]);
+        indexFond = (indexFond + 1) % fonds.length;
     };
 
-    image.src = DOSSIER_FONDS + FONDS_ECRAN[indexFond];
+    image.src = fonds[indexFond];
 }
 
-/* =========================================
-   GESTION DES CITATIONS
-========================================= */
+// =====================================
+// CITATIONS
+// =====================================
 
 let citations = [];
-let indexCitation = -1;
-let minuterieCitations = null;
+let indexCitation = 0;
+
 
 async function chargerCitations() {
-    const liste = document.getElementById("citations");
-
-    if (!liste) return;
-
     try {
-        let lignes;
+        const reponse = await fetch('./api/citations/');
 
-        if (location.protocol === "file:") {
-            lignes = window.citationsArchive || [];
-        } else {
-            const reponse = await fetch("./api/citations/", {
-                cache: "no-store"
-            });
-
-            if (!reponse.ok) {
-                throw new Error("Erreur lors du chargement des citations");
-            }
-
-            lignes = await reponse.json();
+        if (!reponse.ok) {
+            throw new Error('Erreur API citations');
         }
 
-        if (!Array.isArray(lignes)) {
-            throw new Error("Format de citations invalide");
+        citations = await reponse.json();
+
+        if (!Array.isArray(citations) || !citations.length) {
+            throw new Error('Aucune citation reçue');
         }
-
-        if (lignes.length === 0) {
-            liste.textContent = "Aucune citation pour le moment.";
-            return;
-        }
-
-        citations = lignes.filter(
-            ligne =>
-                ligne &&
-                typeof ligne.citation === "string" &&
-                typeof ligne.auteur === "string"
-        );
-
-        if (citations.length === 0) {
-            liste.textContent = "Aucune citation valide.";
-            return;
-        }
-
-        afficherCitation();
-
-        // Changement indépendant du fond d'écran
-        if (minuterieCitations) {
-            clearInterval(minuterieCitations);
-        }
-
-        minuterieCitations = setInterval(
-            afficherCitation,
-            DELAI_CITATION
-        );
 
     } catch (erreur) {
-        console.error("Erreur citations :", erreur);
-        liste.textContent = "Impossible de charger les citations.";
+        console.error('Erreur citations :', erreur);
+
+        if (window.citationsArchive?.length) {
+            citations = [...window.citationsArchive];
+        } else {
+            return;
+        }
     }
+
+    // Mélange aléatoire des citations (algorithme Fisher-Yates)
+    for (let i = citations.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [citations[i], citations[j]] = [citations[j], citations[i]];
+    }
+
+    indexCitation = 0;
+
+    afficherCitation();
+    setInterval(afficherCitation, DELAI_CITATION);
 }
+
 
 function afficherCitation() {
-    const liste = document.getElementById("citations");
+    if (!citations.length) return;
 
-    if (!liste || citations.length === 0) return;
+    const conteneur = document.getElementById('citations');
+    if (!conteneur) return;
 
-    // Éviter de montrer deux fois la même citation de suite
-    if (citations.length === 1) {
-        indexCitation = 0;
-    } else {
-        let nouvelIndex;
+    const element = citations[indexCitation];
 
-        do {
-            nouvelIndex = Math.floor(Math.random() * citations.length);
-        } while (nouvelIndex === indexCitation);
+    const auteur = element.auteur || element.AUTHOR || 'Auteur inconnu';
+    const citation = element.citation || element.CITATION || '';
 
-        indexCitation = nouvelIndex;
-    }
+    conteneur.innerHTML = `
+        <figure class="citation-animation">
+            <blockquote>${echapperHTML(citation)}</blockquote>
+            <figcaption>${echapperHTML(auteur)}</figcaption>
+        </figure>
+    `;
 
-    const ligne = citations[indexCitation];
-
-    const figure = document.createElement("figure");
-    const texte = document.createElement("blockquote");
-    const auteur = document.createElement("figcaption");
-
-    texte.textContent = ligne.citation;
-    auteur.textContent = ligne.auteur;
-
-    figure.append(texte, auteur);
-
-    // Animation de remplacement
-    figure.classList.add("citation-animation");
-
-    liste.replaceChildren(figure);
+    indexCitation = (indexCitation + 1) % citations.length;
 }
 
-/* =========================================
-   DÉMARRAGE
-========================================= */
+// =====================================
+// PROTECTION HTML
+// =====================================
 
-document.addEventListener("DOMContentLoaded", () => {
-    initialiserFonds();
+function echapperHTML(texte) {
+    return String(texte).replace(/[&<>"']/g, caractere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[caractere]);
+}
+
+// =====================================
+// DÉMARRAGE
+// =====================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    chargerFonds();
     chargerCitations();
 });

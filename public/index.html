@@ -1,42 +1,56 @@
 
 <!doctype html>
 <html lang="fr">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>Archive de citations</title>
+    <title>Archive de citations</title>
 
-  <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
-  <script defer src="citations.js"></script>
-  <script defer src="afficher.js"></script>
+    <!-- Scripts -->
+    <script defer src="citations.js"></script>
+    <script defer src="afficher.js"></script>
 </head>
 
 <body>
 
-  <!-- Fond d'écran -->
-  <div id="fond-ecran" aria-hidden="true"></div>
+    <!-- Fonds d'écran -->
+    <div id="fond-ecran" aria-hidden="true"></div>
 
-  <!-- Contenu principal -->
-  <main class="conteneur">
+    <!-- Contenu principal -->
+    <main class="conteneur">
 
-    <header class="entete">
-      <span class="sur-titre">INSPIRATION QUOTIDIENNE</span>
-      <h1>Archive de citations</h1>
-      <div class="separateur"></div>
-    </header>
+        <!-- En-tête -->
+        <header class="entete">
 
-    <!-- Citations -->
-    <section id="citations" aria-live="polite">
-      <p class="chargement">Chargement des citations...</p>
-    </section>
+            <span class="sur-titre">
+                INSPIRATION QUOTIDIENNE
+            </span>
 
-    <footer>
-      <span>Une pensée, une inspiration, chaque jour.</span>
-    </footer>
+            <h1>Archive de citations</h1>
 
-  </main>
+            <div class="separateur"></div>
+
+        </header>
+
+        <!-- Citation affichée -->
+        <section id="citations" aria-live="polite">
+
+            <p class="chargement">
+                Chargement des citations...
+            </p>
+
+        </section>
+
+        <!-- Pied de page -->
+        <footer>
+            Une pensée, une inspiration, chaque jour.
+        </footer>
+
+    </main>
 
 </body>
 </html>

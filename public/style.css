@@ -1,7 +1,7 @@
 
-/* ==============================
+/* =====================================
    CONFIGURATION GÉNÉRALE
-============================== */
+===================================== */
 
 * {
     margin: 0;
@@ -22,36 +22,60 @@ body {
     overflow-x: hidden;
 }
 
-/* ==============================
-   FOND D'ÉCRAN
-============================== */
+/* =====================================
+   FONDS D'ÉCRAN
+===================================== */
 
 #fond-ecran {
     position: fixed;
     inset: 0;
-    z-index: -2;
+    z-index: 0;
+    overflow: hidden;
+    background: #151923;
+}
 
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.48),
-            rgba(0, 0, 0, 0.65)
-        ),
-        var(--fond-image, url("images/fonds/fond1.jpg"));
-
+.fond-couche {
+    position: absolute;
+    inset: 0;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
+    opacity: 0;
+    transform: scale(1.12);
 
-    transform: scale(1.02);
-    transition: opacity 1.5s ease,
-                background-image 1.5s ease;
+    transition:
+        opacity 1.5s ease-in-out,
+        transform 10s linear;
 }
 
-/* ==============================
+.fond-couche.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Voile sombre pour la lisibilité */
+
+#fond-ecran::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.40),
+        rgba(0, 0, 0, 0.65)
+    );
+
+    pointer-events: none;
+}
+
+/* =====================================
    CONTENU PRINCIPAL
-============================== */
+===================================== */
 
 .conteneur {
+    position: relative;
+    z-index: 2;
     min-height: 100vh;
     width: 100%;
 
@@ -64,9 +88,9 @@ body {
     text-align: center;
 }
 
-/* ==============================
+/* =====================================
    EN-TÊTE
-============================== */
+===================================== */
 
 .entete {
     margin-bottom: 65px;
@@ -85,7 +109,6 @@ h1 {
     font-size: clamp(30px, 5vw, 52px);
     font-weight: 300;
     letter-spacing: 2px;
-
     text-shadow: 0 3px 15px rgba(0,0,0,0.4);
 }
 
@@ -97,9 +120,9 @@ h1 {
     opacity: 0.7;
 }
 
-/* ==============================
+/* =====================================
    CITATIONS
-============================== */
+===================================== */
 
 #citations {
     width: 100%;
@@ -112,7 +135,6 @@ h1 {
 
     background: rgba(255,255,255,0.10);
     border: 1px solid rgba(255,255,255,0.22);
-
     border-radius: 15px;
 
     backdrop-filter: blur(12px);
@@ -127,18 +149,15 @@ h1 {
     line-height: 1.6;
     font-style: italic;
     font-weight: 400;
-
     text-shadow: 0 2px 8px rgba(0,0,0,0.35);
 }
 
 #citations figcaption {
     margin-top: 25px;
-
     font-size: 15px;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
-
     color: rgba(255,255,255,0.85);
 }
 
@@ -146,34 +165,51 @@ h1 {
     content: "— ";
 }
 
-/* ==============================
+/* =====================================
+   ANIMATION DES CITATIONS
+===================================== */
+
+.citation-animation {
+    animation: apparitionCitation 1.2s ease both;
+}
+
+@keyframes apparitionCitation {
+    from {
+        opacity: 0;
+        transform: scale(0.96) translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* =====================================
    CHARGEMENT
-============================== */
+===================================== */
 
 .chargement {
     font-size: 17px;
     color: rgba(255,255,255,0.8);
 }
 
-/* ==============================
+/* =====================================
    PIED DE PAGE
-============================== */
+===================================== */
 
 footer {
     margin-top: 65px;
-
     font-size: 12px;
     letter-spacing: 2px;
-
     color: rgba(255,255,255,0.65);
 }
 
-/* ==============================
-   RESPONSIVE MOBILE
-============================== */
+/* =====================================
+   VERSION MOBILE
+===================================== */
 
 @media (max-width: 600px) {
-
     .conteneur {
         padding: 25px 18px;
     }
@@ -207,74 +243,16 @@ footer {
     }
 }
 
+/* =====================================
+   ACCESSIBILITÉ
+===================================== */
 
-/* =========================================
-   FONDS D'ÉCRAN : FONDU + ZOOM
-========================================= */
-
-#fond-ecran {
-    background-image: none;
-    overflow: hidden;
-}
-
-.fond-couche {
-    position: absolute;
-    inset: 0;
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    opacity: 0;
-    transform: scale(1.12);
-
-    transition:
-        opacity 1.5s ease-in-out,
-        transform 10s linear;
-}
-
-.fond-couche.active {
-    opacity: 1;
-    transform: scale(1);
-}
-
-/* =========================================
-   ANIMATION DES CITATIONS
-========================================= */
-
-.citation-animation {
-    animation: apparitionCitation 1.2s ease both;
-}
-
-@keyframes apparitionCitation {
-    from {
-        opacity: 0;
-        transform: scale(0.96) translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-/* Respect des préférences d'accessibilité */
 @media (prefers-reduced-motion: reduce) {
-    .fond-couche,
-    .citation-animation {
+    .fond-couche {
         transition: none;
+    }
+
+    .citation-animation {
         animation: none;
     }
-}
-
-#fond-ecran::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-        rgba(0, 0, 0, 0.40),
-        rgba(0, 0, 0, 0.65)
-    );
-    pointer-events: none;
 }
