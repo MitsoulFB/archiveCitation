@@ -6,7 +6,6 @@ const DELAI_CITATION = 15000;
 // FONDS D'ÉCRAN
 // =====================================
 
-// Ajoute ici les nouveaux noms de photos
 const fonds = [
     "images/fonds/fond1.jpg",
     "images/fonds/fond2.jpg",
@@ -19,7 +18,6 @@ let coucheActive = 0;
 let couches = [];
 
 function chargerFonds() {
-    // Mélange aléatoire
     for (let i = fonds.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [fonds[i], fonds[j]] = [fonds[j], fonds[i]];
@@ -72,11 +70,13 @@ function changerFond() {
 
 let citations = [];
 let indexCitation = 0;
-
+let intervalCitation = null;
 
 async function chargerCitations() {
     try {
-        const reponse = await fetch('./api/citations/');
+        const reponse = await fetch('./api/citations/', {
+            cache: 'no-store'
+        });
 
         if (!reponse.ok) {
             throw new Error('Erreur API citations');
@@ -98,7 +98,7 @@ async function chargerCitations() {
         }
     }
 
-    // Mélange aléatoire des citations (algorithme Fisher-Yates)
+    // Mélange aléatoire
     for (let i = citations.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [citations[i], citations[j]] = [citations[j], citations[i]];
@@ -107,9 +107,18 @@ async function chargerCitations() {
     indexCitation = 0;
 
     afficherCitation();
-    setInterval(afficherCitation, DELAI_CITATION);
+
+    // Un seul intervalle, même après plusieurs publications
+    if (intervalCitation === null) {
+        intervalCitation = setInterval(
+            afficherCitation,
+            DELAI_CITATION
+        );
+    }
 }
 
+// Fonction accessible depuis authentification.js
+window.rechargerCitations = chargerCitations;
 
 function afficherCitation() {
     if (!citations.length) return;
@@ -119,7 +128,7 @@ function afficherCitation() {
 
     const element = citations[indexCitation];
 
-    const auteur = element.auteur || element.AUTHOR || 'Auteur inconnu';
+    const auteur = element.auteur || element.AUTHOR || element.author || 'Auteur inconnu';
     const citation = element.citation || element.CITATION || '';
 
     conteneur.innerHTML = `
