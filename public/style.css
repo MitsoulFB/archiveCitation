@@ -491,3 +491,9 @@ footer {
 #form-publication button {
     cursor: pointer;
 }
+
+#lien-admin {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #ffffff;
+}

@@ -66,6 +66,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="auth-connecte" hidden>
             <p id="auth-bienvenue"></p>
 
+            <p><a id="lien-admin" href="admin.html" hidden>Administration</a></p>
+
             <button type="button" id="bouton-publier">
                 + Publier une citation
             </button>
@@ -191,6 +193,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.querySelector('#auth-bienvenue').textContent =
             `Bienvenue ${utilisateur.pseudo} !`;
+
+        afficherLienAdmin();
+    }
+
+    // Le lien n'est qu'un raccourci : le serveur vérifie le rôle à chaque demande.
+    async function afficherLienAdmin() {
+        const lien = document.querySelector('#lien-admin');
+        lien.hidden = true;
+
+        try {
+            const reponse = await fetch('./api/comptes/session.php', {
+                credentials: 'same-origin',
+                cache: 'no-store'
+            });
+
+            const resultat = await reponse.json();
+            lien.hidden = !resultat.utilisateur?.admin;
+
+        } catch (erreur) {
+            console.error('Erreur de session :', erreur);
+        }
     }
 
     // =====================================

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Administration - Archive de citations</title>
+
+    <link rel="stylesheet" href="admin.css">
+    <script defer src="admin.js"></script>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <header class="entete">
+            <h1>Administration</h1>
+            <a href="index.html">Retour au site</a>
+        </header>
+
+        <p id="message" role="status" aria-live="polite"></p>
+
+        <section id="panneau" hidden>
+
+            <nav class="onglets">
+                <button type="button" data-onglet="citations" class="actif">Citations</button>
+                <button type="button" data-onglet="comptes">Comptes</button>
+            </nav>
+
+            <div id="vue-citations" class="defilement">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Citation</th>
+                            <th>Auteur</th>
+                            <th>Créée par</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste-citations"></tbody>
+                </table>
+            </div>
+
+            <div id="vue-comptes" class="defilement" hidden>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pseudo</th>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Rôle</th>
+                            <th>Citations</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste-comptes"></tbody>
+                </table>
+                <p class="aide">Un compte ne peut être supprimé que s’il n’a plus de citation.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

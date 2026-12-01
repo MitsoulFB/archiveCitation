@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #ffffff;
+    background: #151923;
+}
+
+.page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 35px 20px;
+}
+
+.entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+a {
+    color: #ffffff;
+}
+
+#message {
+    min-height: 24px;
+    margin-bottom: 15px;
+}
+
+#message.erreur {
+    color: #ffb4b4;
+}
+
+#message.succes {
+    color: #b8ffcf;
+}
+
+button {
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    background: rgba(255,255,255,0.20);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button.danger {
+    border-color: #ff8a8a;
+    color: #ffb4b4;
+}
+
+.onglets {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.onglets button.actif {
+    background: #ffffff;
+    color: #222936;
+    font-weight: 600;
+}
+
+.defilement {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.06);
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+td .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.aide {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+}
