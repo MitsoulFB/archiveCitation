@@ -12,25 +12,19 @@ Site qui affiche une citation (changement toutes les 15 s) sur un fond d'écran 
 | `public/images/fonds/` | Fonds d'écran |
 | `database/archivecitation.sql` | Tables et données d'exemple |
 
-## Voir le site simplement
+## Lancer le projet (MAMP, XAMPP ou WAMP)
 
-Ouvrir `public/index.html` par double-clic. Les citations viennent alors de `citations.js`, pas de la base.
+1. Placer le dossier du projet dans `htdocs` (MAMP, XAMPP) ou `www` (WAMP).
+2. Démarrer les serveurs.
+3. Ouvrir dans Google Chrome `http://localhost:8888/archiveCitation/` avec MAMP, ou `http://localhost/archiveCitation/` avec XAMPP et WAMP. Adapter le nom si le dossier s'appelle autrement.
 
-## Voir les tables dans phpMyAdmin
+**Aucun import à faire :** à la première ouverture du site, la base `archivecitation` et les tables `archiveCitation` et `comptes` sont créées. Elles sont ensuite visibles dans phpMyAdmin. Une base déjà présente n'est jamais modifiée ; pour repartir de zéro, la supprimer dans phpMyAdmin puis recharger le site.
 
-1. Démarrer MySQL/MariaDB et Apache (MAMP, XAMPP ou WAMP).
-2. Ouvrir phpMyAdmin, onglet **Importer**.
-3. Choisir `database/archivecitation.sql` et lancer l'import.
+La connexion utilise les réglages par défaut : utilisateur `root` sans mot de passe sur le port `3306` (XAMPP, WAMP), ou mot de passe `root` sur le port `8889` ou `3306` (MAMP). Avec d'autres réglages, adapter la liste `$connexions` dans `public/api/citations/index.php`.
 
-La base `archivecitation` et les tables `archiveCitation` et `comptes` sont créées.
-**Attention :** réimporter le fichier remplace ces deux tables et leurs données.
+## Sans serveur
 
-## Faire lire la base au site
-
-1. Copier le contenu de `public/` dans un dossier `archiveCitation` à la racine web : `htdocs` pour MAMP et XAMPP, `www` pour WAMP.
-2. Ouvrir `http://localhost/archiveCitation/` (avec MAMP, le port par défaut est souvent 8888 : `http://localhost:8888/archiveCitation/`).
-
-Le site essaie automatiquement les réglages par défaut : utilisateur `root` sans mot de passe sur le port `3306` (XAMPP, WAMP), puis mot de passe `root` sur le port `8889` ou `3306` (MAMP). Avec d'autres réglages, adapter la liste `$connexions` dans `public/api/citations/index.php`.
+Ouvrir `index.html` par double-clic. Les citations viennent alors de `public/citations.js`, pas de la base.
 
 ## Développer
 
