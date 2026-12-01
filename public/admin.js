@@ -9,6 +9,38 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =====================================
+    // FENÊTRE DE CONFIRMATION
+    // =====================================
+
+    const fenetre = document.querySelector('#confirmation');
+
+    // Renvoie true si l'action est validée. Annuler ou Échap renvoient false.
+    function demanderConfirmation({ titre, texte, bouton, danger = false }) {
+        document.querySelector('#confirmation-titre').textContent = titre;
+        document.querySelector('#confirmation-texte').textContent = texte;
+
+        const valider = document.querySelector('#confirmation-valider');
+        valider.textContent = bouton;
+        valider.className = danger ? 'danger' : 'principal';
+
+        fenetre.returnValue = '';
+        fenetre.showModal();
+
+        return new Promise(resolve => {
+            fenetre.addEventListener(
+                'close',
+                () => resolve(fenetre.returnValue === 'valider'),
+                { once: true }
+            );
+        });
+    }
+
+    // Un clic en dehors de la fenêtre l'annule.
+    fenetre.addEventListener('click', event => {
+        if (event.target === fenetre) fenetre.close('annuler');
+    });
+
+    // =====================================
     // REQUÊTES API
     // =====================================
 
@@ -85,8 +117,15 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('#liste-citations').replaceChildren(
             ...citations.map(c => creerLigne(
                 [c.citation, c.auteur, c.createur ?? 'Compte inconnu'],
-                [creerBouton('Supprimer', bouton => {
-                    if (confirm(`Supprimer définitivement la citation de ${c.auteur} ?`)) {
+                [creerBouton('Supprimer', async bouton => {
+                    const confirme = await demanderConfirmation({
+                        titre: 'Supprimer la citation ?',
+                        texte: `La citation de ${c.auteur} sera supprimée définitivement : « ${c.citation} »`,
+                        bouton: 'Supprimer',
+                        danger: true
+                    });
+
+                    if (confirme) {
                         executer(bouton, 'supprimer-citation.php', { id: Number(c.id) });
                     }
                 }, true)]
@@ -105,15 +144,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     boutons.push(creerBouton(
                         nouveauRole === 'admin' ? 'Passer admin' : 'Retirer admin',
-                        bouton => {
-                            if (confirm(`Donner le rôle « ${nouveauRole} » à ${c.pseudo} ?`)) {
+                        async bouton => {
+                            const confirme = await demanderConfirmation({
+                                titre: 'Changer le rôle ?',
+                                texte: `${c.pseudo} aura le rôle « ${nouveauRole} ».`,
+                                bouton: 'Confirmer'
+                            });
+
+                            if (confirme) {
                                 executer(bouton, 'modifier-role.php', { id, role: nouveauRole });
                             }
                         }
                     ));
 
-                    const supprimer = creerBouton('Supprimer', bouton => {
-                        if (confirm(`Supprimer définitivement le compte ${c.pseudo} ?`)) {
+                    const supprimer = creerBouton('Supprimer', async bouton => {
+                        const confirme = await demanderConfirmation({
+                            titre: 'Supprimer le compte ?',
+                            texte: `Le compte ${c.pseudo} sera supprimé définitivement.`,
+                            bouton: 'Supprimer',
+                            danger: true
+                        });
+
+                        if (confirme) {
                             executer(bouton, 'supprimer-compte.php', { id });
                         }
                     }, true);

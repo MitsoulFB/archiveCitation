@@ -64,5 +64,17 @@
 
     </main>
 
+    <!-- Fenêtre de confirmation -->
+    <dialog id="confirmation" aria-labelledby="confirmation-titre" aria-describedby="confirmation-texte">
+        <form method="dialog">
+            <h2 id="confirmation-titre"></h2>
+            <p id="confirmation-texte"></p>
+            <div class="confirmation-boutons">
+                <button type="submit" value="annuler" autofocus>Annuler</button>
+                <button type="submit" value="valider" id="confirmation-valider"></button>
+            </div>
+        </form>
+    </dialog>
+
 </body>
 </html>
