@@ -1,33 +1,18 @@
-
 <?php
+
+require_once __DIR__ . '/../base.php';
 
 mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
-// Détection de l'environnement
-$motDePasse = getenv('MARIADB_PASSWORD');
-
-if ($motDePasse !== false && $motDePasse !== '') {
-    // VPS / Docker
-    $db = new mysqli(
-        'db',
-        'citation',
-        $motDePasse,
-        'archivecitation'
-    );
-} else {
-    // WampServer
-    $db = new mysqli(
-        'localhost',
-        'root',
-        '',
-        'archivecitation'
-    );
+try {
+    $db = connecterBase();
+} catch (Throwable $e) {
+    error_log($e->getMessage());
+    repondre(['erreur' => 'La base de données est indisponible.'], 503);
 }
-
-$db->set_charset('utf8mb4');
 
 // Configuration des sessions
 $https = (

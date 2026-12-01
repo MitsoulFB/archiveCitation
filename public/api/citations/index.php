@@ -1,33 +1,12 @@
-
 <?php
+require_once __DIR__ . '/../base.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
 try {
 
-    // Détection de l'environnement
-    $motDePasse = getenv('MARIADB_PASSWORD');
-
-    if ($motDePasse !== false && $motDePasse !== '') {
-        // Configuration VPS / Docker
-        $db = new mysqli(
-            'db',
-            'citation',
-            $motDePasse,
-            'archivecitation'
-        );
-    } else {
-        // Configuration locale WampServer
-        $db = new mysqli(
-            'localhost',
-            'root',
-            '',
-            'archivecitation'
-        );
-    }
-
-    $db->set_charset('utf8mb4');
+    $db = connecterBase();
 
     $rows = $db->query(
         'SELECT AUTHOR AS auteur, CITATION AS citation

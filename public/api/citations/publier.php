@@ -1,4 +1,3 @@
-
 <?php
 
 require_once __DIR__ . '/../comptes/_commun.php';
@@ -35,7 +34,7 @@ try {
 
     // Enregistrer la citation
     $requete = $db->prepare(
-        'INSERT INTO archivecitation
+        'INSERT INTO archiveCitation
          (author, creator, citation, id_compte)
          VALUES (?, ?, ?, ?)'
     );
