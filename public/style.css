@@ -22,6 +22,10 @@ body {
     overflow-x: hidden;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 /* =====================================
    FONDS D'ÉCRAN
 ===================================== */
@@ -121,6 +125,172 @@ h1 {
 }
 
 /* =====================================
+   AUTHENTIFICATION
+===================================== */
+
+#authentification {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto 45px;
+    padding: 30px;
+
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 18px;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+
+/* Onglets */
+
+.auth-entete {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.auth-onglet {
+    flex: 1;
+    padding: 12px 8px;
+
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 8px;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    font-size: 14px;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.auth-onglet:hover {
+    background: rgba(255,255,255,0.20);
+}
+
+.auth-onglet.actif {
+    background: white;
+    color: #222936;
+    font-weight: 600;
+}
+
+/* Titres des formulaires */
+
+#authentification h2 {
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+/* Formulaires */
+
+#form-connexion,
+#form-inscription {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+#authentification label {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: rgba(255,255,255,0.9);
+}
+
+#authentification input {
+    width: 100%;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+
+    outline: none;
+    background: rgba(0,0,0,0.20);
+    color: white;
+
+    font-size: 15px;
+
+    transition: border 0.3s, background 0.3s;
+}
+
+#authentification input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+#authentification input:focus {
+    border-color: white;
+    background: rgba(0,0,0,0.30);
+}
+
+#authentification input:focus-visible {
+    outline: 2px solid rgba(255,255,255,0.6);
+    outline-offset: 2px;
+}
+
+/* Boutons */
+
+#authentification button[type="submit"],
+#bouton-deconnexion {
+    width: 100%;
+    padding: 14px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: white;
+    color: #222936;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#authentification button[type="submit"]:hover,
+#bouton-deconnexion:hover {
+    background: #dddddd;
+    transform: translateY(-2px);
+}
+
+#authentification button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* Messages */
+
+#auth-message {
+    font-size: 14px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.auth-erreur {
+    color: #ffb4b4;
+}
+
+.auth-succes {
+    color: #b8ffcf;
+}
+
+/* Zone utilisateur connecté */
+
+#auth-connecte {
+    text-align: center;
+}
+
+#auth-bienvenue {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* =====================================
    CITATIONS
 ===================================== */
 
@@ -210,6 +380,7 @@ footer {
 ===================================== */
 
 @media (max-width: 600px) {
+
     .conteneur {
         padding: 25px 18px;
     }
@@ -221,6 +392,15 @@ footer {
     .sur-titre {
         font-size: 10px;
         letter-spacing: 3px;
+    }
+
+    #authentification {
+        padding: 22px 18px;
+        margin-bottom: 35px;
+    }
+
+    .auth-onglet {
+        font-size: 12px;
     }
 
     #citations figure {
@@ -248,11 +428,16 @@ footer {
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     .fond-couche {
         transition: none;
     }
 
     .citation-animation {
         animation: none;
+    }
+
+    #authentification button {
+        transition: none;
     }
 }
