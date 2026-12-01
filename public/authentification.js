@@ -5,7 +5,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (!citations) return;
 
-    // Création de l'interface d'authentification
+    // =====================================
+    // INTERFACE
+    // =====================================
+
     const auth = document.createElement('section');
     auth.id = 'authentification';
 
@@ -62,6 +65,41 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div id="auth-connecte" hidden>
             <p id="auth-bienvenue"></p>
+
+            <button type="button" id="bouton-publier">
+                + Publier une citation
+            </button>
+
+            <form id="form-publication" hidden>
+                <h2>Publier une citation</h2>
+
+                <label for="publication-auteur">Auteur de la citation</label>
+                <input
+                    id="publication-auteur"
+                    name="auteur"
+                    type="text"
+                    maxlength="255"
+                    required
+                    placeholder="Exemple : Victor Hugo"
+                >
+
+                <label for="publication-citation">Texte de la citation</label>
+                <textarea
+                    id="publication-citation"
+                    name="citation"
+                    rows="4"
+                    maxlength="10000"
+                    required
+                    placeholder="Écris ta citation ici..."
+                ></textarea>
+
+                <button type="submit">Publier</button>
+
+                <button type="button" id="bouton-annuler-publication">
+                    Annuler
+                </button>
+            </form>
+
             <button type="button" id="bouton-deconnexion">
                 Se déconnecter
             </button>
@@ -70,17 +108,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     citations.before(auth);
 
+    // =====================================
+    // ÉLÉMENTS
+    // =====================================
+
     const boutonConnexion = document.querySelector('#bouton-connexion');
     const boutonInscription = document.querySelector('#bouton-inscription');
+
     const formConnexion = document.querySelector('#form-connexion');
     const formInscription = document.querySelector('#form-inscription');
+    const formPublication = document.querySelector('#form-publication');
+
     const message = document.querySelector('#auth-message');
     const zoneConnecte = document.querySelector('#auth-connecte');
+
+    const boutonPublier = document.querySelector('#bouton-publier');
+    const boutonAnnulerPublication =
+        document.querySelector('#bouton-annuler-publication');
+
+    // =====================================
+    // MESSAGES
+    // =====================================
 
     function afficherMessage(texte, erreur = false) {
         message.textContent = texte;
         message.className = erreur ? 'auth-erreur' : 'auth-succes';
     }
+
+    // =====================================
+    // ONGLETS
+    // =====================================
 
     function afficherOnglet(onglet) {
         const inscription = onglet === 'inscription';
@@ -94,6 +151,10 @@ document.addEventListener('DOMContentLoaded', () => {
         message.textContent = '';
         message.className = '';
     }
+
+    // =====================================
+    // REQUÊTES API
+    // =====================================
 
     async function envoyer(url, donnees) {
         const reponse = await fetch(url, {
@@ -114,6 +175,28 @@ document.addEventListener('DOMContentLoaded', () => {
         return resultat;
     }
 
+    // =====================================
+    // AFFICHAGE UTILISATEUR CONNECTÉ
+    // =====================================
+
+    function afficherConnecte(utilisateur) {
+        formConnexion.hidden = true;
+        formInscription.hidden = true;
+
+        boutonConnexion.hidden = true;
+        boutonInscription.hidden = true;
+
+        zoneConnecte.hidden = false;
+        formPublication.hidden = true;
+
+        document.querySelector('#auth-bienvenue').textContent =
+            `Bienvenue ${utilisateur.pseudo} !`;
+    }
+
+    // =====================================
+    // VÉRIFICATION SESSION
+    // =====================================
+
     async function verifierSession() {
         try {
             const reponse = await fetch('./api/comptes/session.php', {
@@ -126,25 +209,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (resultat.connecte) {
                 afficherConnecte(resultat.utilisateur);
             }
+
         } catch (erreur) {
             console.error('Erreur de session :', erreur);
         }
     }
 
-    function afficherConnecte(utilisateur) {
-        formConnexion.hidden = true;
-        formInscription.hidden = true;
-
-        boutonConnexion.hidden = true;
-        boutonInscription.hidden = true;
-
-        zoneConnecte.hidden = false;
-
-        document.querySelector('#auth-bienvenue').textContent =
-            `Bienvenue ${utilisateur.pseudo} !`;
-
-        message.textContent = '';
-    }
+    // =====================================
+    // CLICS SUR LES ONGLETS
+    // =====================================
 
     boutonConnexion.addEventListener('click', () => {
         afficherOnglet('connexion');
@@ -153,6 +226,10 @@ document.addEventListener('DOMContentLoaded', () => {
     boutonInscription.addEventListener('click', () => {
         afficherOnglet('inscription');
     });
+
+    // =====================================
+    // CONNEXION
+    // =====================================
 
     formConnexion.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -165,8 +242,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 donnees
             );
 
-            afficherMessage(resultat.message);
             afficherConnecte(resultat.utilisateur);
+            afficherMessage(resultat.message);
 
             formConnexion.reset();
 
@@ -174,6 +251,10 @@ document.addEventListener('DOMContentLoaded', () => {
             afficherMessage(erreur.message, true);
         }
     });
+
+    // =====================================
+    // INSCRIPTION
+    // =====================================
 
     formInscription.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -186,8 +267,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 donnees
             );
 
-            afficherMessage(resultat.message);
             afficherConnecte(resultat.utilisateur);
+            afficherMessage(resultat.message);
 
             formInscription.reset();
 
@@ -195,6 +276,59 @@ document.addEventListener('DOMContentLoaded', () => {
             afficherMessage(erreur.message, true);
         }
     });
+
+    // =====================================
+    // OUVRIR / FERMER PUBLICATION
+    // =====================================
+
+    boutonPublier.addEventListener('click', () => {
+        formPublication.hidden = false;
+        boutonPublier.hidden = true;
+        document.querySelector('#publication-auteur').focus();
+    });
+
+    boutonAnnulerPublication.addEventListener('click', () => {
+        formPublication.hidden = true;
+        boutonPublier.hidden = false;
+        formPublication.reset();
+    });
+
+    // =====================================
+    // PUBLIER UNE CITATION
+    // =====================================
+
+    formPublication.addEventListener('submit', async (event) => {
+        event.preventDefault();
+
+        const donnees = Object.fromEntries(
+            new FormData(formPublication)
+        );
+
+        try {
+            const resultat = await envoyer(
+                './api/citations/publier.php',
+                donnees
+            );
+
+            formPublication.reset();
+            formPublication.hidden = true;
+            boutonPublier.hidden = false;
+
+            afficherMessage(resultat.message);
+
+            // Actualiser les citations sans recharger la page
+            if (window.rechargerCitations) {
+                await window.rechargerCitations();
+            }
+
+        } catch (erreur) {
+            afficherMessage(erreur.message, true);
+        }
+    });
+
+    // =====================================
+    // DÉCONNEXION
+    // =====================================
 
     document.querySelector('#bouton-deconnexion')
         .addEventListener('click', async () => {
@@ -205,18 +339,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     {}
                 );
 
-                afficherMessage(resultat.message);
-
                 zoneConnecte.hidden = true;
                 boutonConnexion.hidden = false;
                 boutonInscription.hidden = false;
 
+                formPublication.reset();
+
                 afficherOnglet('connexion');
+                afficherMessage(resultat.message);
 
             } catch (erreur) {
                 afficherMessage(erreur.message, true);
             }
         });
+
+    // =====================================
+    // INITIALISATION
+    // =====================================
 
     verifierSession();
 });

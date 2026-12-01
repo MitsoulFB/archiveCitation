@@ -441,3 +441,53 @@ footer {
         transition: none;
     }
 }
+
+
+/* =====================================
+   PUBLICATION DE CITATIONS
+===================================== */
+
+#authentification [hidden] {
+    display: none !important;
+}
+
+#bouton-publier {
+    margin: 12px auto;
+}
+
+#form-publication {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#form-publication h2 {
+    margin-top: 0;
+}
+
+#form-publication label {
+    text-align: left;
+}
+
+#form-publication input,
+#form-publication textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    font: inherit;
+}
+
+#form-publication textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+#form-publication button {
+    cursor: pointer;
+}
