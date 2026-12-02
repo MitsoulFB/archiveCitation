@@ -66,6 +66,18 @@ document.addEventListener('DOMContentLoaded', () => {
         <div id="auth-connecte" hidden>
             <p id="auth-bienvenue"></p>
 
+            <section id="profil" aria-label="Mon profil">
+                <p id="profil-identite"></p>
+
+                <div class="profil-chiffres">
+                    <p><strong id="profil-nombre">–</strong><span>citations publiées</span></p>
+                    <p><strong id="profil-anciennete">–</strong><span id="profil-date">ancienneté du compte</span></p>
+                </div>
+
+                <h3>Mes citations</h3>
+                <ul id="profil-citations"></ul>
+            </section>
+
             <p><a id="lien-admin" href="admin.html" hidden>Administration</a></p>
 
             <button type="button" id="bouton-publier">
@@ -108,7 +120,43 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
     `;
 
-    citations.before(auth);
+    // Bouton en haut à droite et fenêtre du compte
+    const boutonCompte = document.createElement('button');
+    boutonCompte.type = 'button';
+    boutonCompte.id = 'bouton-compte';
+    boutonCompte.setAttribute('aria-haspopup', 'dialog');
+    boutonCompte.textContent = 'Se connecter';
+
+    const menu = document.createElement('dialog');
+    menu.id = 'menu-compte';
+    menu.setAttribute('aria-label', 'Mon compte');
+
+    const boutonFermer = document.createElement('button');
+    boutonFermer.type = 'button';
+    boutonFermer.id = 'bouton-fermer';
+    boutonFermer.setAttribute('aria-label', 'Fermer');
+    boutonFermer.textContent = '×';
+
+    auth.prepend(boutonFermer);
+    menu.append(auth);
+    document.body.append(boutonCompte, menu);
+
+    boutonCompte.addEventListener('click', () => {
+        menu.showModal();
+        if (!zoneConnecte.hidden) chargerProfil();
+    });
+
+    boutonFermer.addEventListener('click', () => menu.close());
+
+    // Un clic en dehors de la fenêtre la ferme.
+    menu.addEventListener('click', event => {
+        if (event.target === menu) menu.close();
+    });
+
+    menu.addEventListener('close', () => {
+        message.textContent = '';
+        message.className = '';
+    });
 
     // =====================================
     // ÉLÉMENTS
@@ -194,7 +242,97 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelector('#auth-bienvenue').textContent =
             `Bienvenue ${utilisateur.pseudo} !`;
 
+        boutonCompte.textContent = utilisateur.pseudo;
+
+        viderProfil();
+        chargerProfil();
         afficherLienAdmin();
+    }
+
+    // =====================================
+    // PROFIL
+    // =====================================
+
+    function formaterAnciennete(secondes) {
+        const unites = [
+            [31536000, 'an', 'ans'],
+            [2592000, 'mois', 'mois'],
+            [86400, 'jour', 'jours'],
+            [3600, 'heure', 'heures'],
+            [60, 'minute', 'minutes']
+        ];
+
+        for (const [duree, singulier, pluriel] of unites) {
+            const n = Math.floor(secondes / duree);
+            if (n >= 1) return `${n} ${n > 1 ? pluriel : singulier}`;
+        }
+
+        return 'à l’instant';
+    }
+
+    function viderProfil() {
+        document.querySelector('#profil-identite').textContent = '';
+        document.querySelector('#profil-nombre').textContent = '–';
+        document.querySelector('#profil-anciennete').textContent = '–';
+        document.querySelector('#profil-date').textContent = 'ancienneté du compte';
+        document.querySelector('#profil-citations').replaceChildren();
+    }
+
+    async function chargerProfil() {
+        try {
+            const reponse = await fetch('./api/comptes/profil.php', {
+                credentials: 'same-origin',
+                cache: 'no-store'
+            });
+
+            const resultat = await reponse.json();
+
+            if (!reponse.ok) {
+                throw new Error(resultat.erreur || 'Impossible de charger le profil.');
+            }
+
+            // Déconnexion pendant le chargement : on n'affiche rien.
+            if (zoneConnecte.hidden) return;
+
+            const { compte, citations: liste } = resultat;
+
+            document.querySelector('#profil-identite').textContent =
+                `${compte.prenom} ${compte.nom}`;
+
+            document.querySelector('#profil-nombre').textContent = liste.length;
+
+            const connue = compte.age_secondes !== null;
+
+            document.querySelector('#profil-anciennete').textContent = connue
+                ? formaterAnciennete(Number(compte.age_secondes))
+                : 'Inconnue';
+
+            document.querySelector('#profil-date').textContent = connue
+                ? `compte créé le ${compte.cree_le}`
+                : 'compte antérieur au suivi des dates';
+
+            const elements = liste.map(c => {
+                const element = document.createElement('li');
+                const texte = document.createElement('q');
+                const auteur = document.createElement('span');
+                texte.textContent = c.citation;
+                auteur.textContent = c.auteur;
+                element.append(texte, auteur);
+                return element;
+            });
+
+            if (!elements.length) {
+                const vide = document.createElement('li');
+                vide.textContent = 'Aucune citation publiée pour le moment.';
+                elements.push(vide);
+            }
+
+            document.querySelector('#profil-citations').replaceChildren(...elements);
+
+        } catch (erreur) {
+            console.error('Erreur de profil :', erreur);
+            afficherMessage(erreur.message, true);
+        }
     }
 
     // Le lien n'est qu'un raccourci : le serveur vérifie le rôle à chaque demande.
@@ -338,6 +476,7 @@ document.addEventListener('DOMContentLoaded', () => {
             boutonPublier.hidden = false;
 
             afficherMessage(resultat.message);
+            chargerProfil();
 
             // Actualiser les citations sans recharger la page
             if (window.rechargerCitations) {
@@ -363,6 +502,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 );
 
                 zoneConnecte.hidden = true;
+                boutonCompte.textContent = 'Se connecter';
+                viderProfil();
                 boutonConnexion.hidden = false;
                 boutonInscription.hidden = false;
 

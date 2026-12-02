@@ -12,7 +12,7 @@
 
 | Table | Contenu |
 |---|---|
-| `comptes` | comptes, avec le rôle `utilisateur` ou `admin` |
+| `comptes` | comptes, avec le rôle `utilisateur` ou `admin` et la date de création |
 | `archiveCitation` | citations, reliées à leur créateur par `id_compte` |
 
 (Sous Windows, phpMyAdmin peut afficher les noms de tables en minuscules.)
@@ -29,6 +29,8 @@ Mot de passe de démonstration, identique pour tous les comptes du fichier : `de
 Une fois connecté en administrateur, le lien **Administration** apparaît sur le site.
 
 Ce mot de passe est public et ne sert qu'en local. Les noms, prénoms et mots de passe des vrais comptes ne sont pas dans le dépôt. Ne jamais l'utiliser sur le site en ligne.
+
+Sur une base installée avant l’ajout du profil, exécuter une seule fois `database/ajout-date-creation.sql` dans phpMyAdmin.
 
 ## Connexion à la base
 

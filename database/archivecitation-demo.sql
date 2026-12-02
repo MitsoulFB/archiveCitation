@@ -14,6 +14,7 @@ CREATE TABLE `comptes` (
   `prenom` varchar(100) NOT NULL,
   `pseudo` varchar(100) NOT NULL,
   `role` enum('utilisateur','admin') NOT NULL DEFAULT 'utilisateur',
+  `date_creation` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `pseudo` (`pseudo`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -29,12 +30,12 @@ CREATE TABLE `archiveCitation` (
   CONSTRAINT `fk_citation_compte` FOREIGN KEY (`id_compte`) REFERENCES `comptes` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `comptes` (`id`, `pwd_compte`, `nom`, `prenom`, `pseudo`, `role`) VALUES
-(1, '$2y$10$Z5C/qizqOQhZ9/OKvsV.NuzGz1bmhnl1CnTVYLGTyfsIdjq.PqspO', 'Einstein', 'Albert', 'albert_e', 'utilisateur'),
-(2, '$2y$10$biL6UCgDefUWHZ.KppZJWOfvcscpnUT.4l0WIgIT5Z91nD4Odf3IG', 'Hugo', 'Victor', 'victor_h', 'utilisateur'),
-(3, '$2y$10$xHgllgIro71ciNqsMi4lW.mMKr9Wny5sgENfCC8R.O2ezUSoYZRy.', 'Curie', 'Marie', 'marie_c', 'utilisateur'),
-(4, '$2y$10$2sOEJ6pWdc0wOES0P4444eNRCGnEF2aVAAkwKLyiuDW6FHNHvGf7O', 'Exemple', 'Compte', 'Mitsoul', 'admin'),
-(5, '$2y$10$.73QjzkgMSBt5SKqeOw1Ze.cX1AAEbkE4BL79.LnX36XpObPPm2bO', 'Exemple', 'Compte', 'jujlorl', 'admin');
+INSERT INTO `comptes` (`id`, `pwd_compte`, `nom`, `prenom`, `pseudo`, `role`, `date_creation`) VALUES
+(1, '$2y$10$Z5C/qizqOQhZ9/OKvsV.NuzGz1bmhnl1CnTVYLGTyfsIdjq.PqspO', 'Einstein', 'Albert', 'albert_e', 'utilisateur', '2026-12-02 20:36:58'),
+(2, '$2y$10$biL6UCgDefUWHZ.KppZJWOfvcscpnUT.4l0WIgIT5Z91nD4Odf3IG', 'Hugo', 'Victor', 'victor_h', 'utilisateur', '2026-12-02 20:36:58'),
+(3, '$2y$10$xHgllgIro71ciNqsMi4lW.mMKr9Wny5sgENfCC8R.O2ezUSoYZRy.', 'Curie', 'Marie', 'marie_c', 'utilisateur', '2026-12-02 20:36:58'),
+(4, '$2y$10$2sOEJ6pWdc0wOES0P4444eNRCGnEF2aVAAkwKLyiuDW6FHNHvGf7O', 'Exemple', 'Compte', 'Mitsoul', 'admin', '2026-12-02 20:36:58'),
+(5, '$2y$10$.73QjzkgMSBt5SKqeOw1Ze.cX1AAEbkE4BL79.LnX36XpObPPm2bO', 'Exemple', 'Compte', 'jujlorl', 'admin', '2026-12-02 20:36:58');
 
 INSERT INTO `archiveCitation` (`id`, `author`, `creator`, `citation`, `id_compte`) VALUES
 (1, 'Albert Einstein', 'albert_e', 'La vie, c’est comme une bicyclette, il faut avancer pour ne pas perdre l’équilibre.', 1),
