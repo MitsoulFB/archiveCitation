@@ -77,7 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         valeurs.forEach(valeur => {
             const cellule = document.createElement('td');
-            cellule.textContent = valeur;
+            // append : un texte reste du texte, jamais du HTML.
+            cellule.append(valeur);
             ligne.append(cellule);
         });
 
@@ -89,6 +90,23 @@ document.addEventListener('DOMContentLoaded', () => {
         ligne.append(cellule);
 
         return ligne;
+    }
+
+    function creerEtiquette(texte, classe) {
+        const element = document.createElement('span');
+        element.className = classe;
+        element.textContent = texte;
+        return element;
+    }
+
+    // Reprend le titre des colonnes pour l'affichage sur petit écran.
+    function etiqueter(idCorps) {
+        const corps = document.querySelector(idCorps);
+        const titres = [...corps.parentElement.querySelectorAll('th')].map(th => th.textContent);
+
+        corps.querySelectorAll('tr').forEach(ligne => {
+            [...ligne.cells].forEach((cellule, i) => cellule.dataset.titre = titres[i]);
+        });
     }
 
     function creerBouton(texte, action, danger = false) {
@@ -116,7 +134,11 @@ document.addEventListener('DOMContentLoaded', () => {
     function afficherCitations(citations) {
         document.querySelector('#liste-citations').replaceChildren(
             ...citations.map(c => creerLigne(
-                [c.citation, c.auteur, c.createur ?? 'Compte inconnu'],
+                [
+                    creerEtiquette(c.citation, 'citation'),
+                    c.auteur,
+                    creerEtiquette(c.createur ?? 'Compte inconnu', 'badge')
+                ],
                 [creerBouton('Supprimer', async bouton => {
                     const confirme = await demanderConfirmation({
                         titre: 'Supprimer la citation ?',
@@ -131,6 +153,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 }, true)]
             ))
         );
+        etiqueter('#liste-citations');
+        document.querySelector('#total-citations').textContent = citations.length;
     }
 
     function afficherComptes(comptes, moi) {
@@ -170,19 +194,28 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }, true);
                     supprimer.disabled = Number(c.nb_citations) > 0;
+                    if (supprimer.disabled) supprimer.title = 'Supprimez d’abord ses citations';
 
                     boutons.push(supprimer);
                 }
 
+                const pseudo = creerEtiquette(c.pseudo, 'pseudo');
+                if (id === Number(moi)) pseudo.append(creerEtiquette('vous', 'vous'));
+
                 return creerLigne(
                     [
-                        id === Number(moi) ? `${c.pseudo} (vous)` : c.pseudo,
-                        c.nom, c.prenom, c.role, c.nb_citations
+                        pseudo, c.nom, c.prenom,
+                        creerEtiquette(c.role, c.role === 'admin' ? 'badge admin' : 'badge'),
+                        c.nb_citations
                     ],
                     boutons
                 );
             })
         );
+        etiqueter('#liste-comptes');
+        document.querySelector('#total-comptes').textContent = comptes.length;
+        document.querySelector('#total-admins').textContent =
+            comptes.filter(c => c.role === 'admin').length;
     }
 
     async function charger() {

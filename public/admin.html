@@ -7,57 +7,72 @@
 
     <title>Administration - Archive de citations</title>
 
-    <link rel="stylesheet" href="admin.css">
-    <script defer src="admin.js"></script>
+    <link rel="stylesheet" href="admin.css?v=2">
+    <script defer src="admin.js?v=2"></script>
 </head>
 
 <body>
 
+    <div class="fond" aria-hidden="true"></div>
+
     <main class="page">
 
         <header class="entete">
-            <h1>Administration</h1>
-            <a href="index.html">Retour au site</a>
+            <div>
+                <span class="sur-titre">ARCHIVE DE CITATIONS</span>
+                <h1>Administration</h1>
+            </div>
+            <a class="retour" href="index.html">← Retour au site</a>
         </header>
 
         <p id="message" role="status" aria-live="polite"></p>
 
         <section id="panneau" hidden>
 
-            <nav class="onglets">
-                <button type="button" data-onglet="citations" class="actif">Citations</button>
-                <button type="button" data-onglet="comptes">Comptes</button>
-            </nav>
-
-            <div id="vue-citations" class="defilement">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Citation</th>
-                            <th>Auteur</th>
-                            <th>Créée par</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="liste-citations"></tbody>
-                </table>
+            <div class="resume">
+                <p><strong id="total-citations">0</strong><span>Citations</span></p>
+                <p><strong id="total-comptes">0</strong><span>Comptes</span></p>
+                <p><strong id="total-admins">0</strong><span>Administrateurs</span></p>
             </div>
 
-            <div id="vue-comptes" class="defilement" hidden>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Pseudo</th>
-                            <th>Nom</th>
-                            <th>Prénom</th>
-                            <th>Rôle</th>
-                            <th>Citations</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="liste-comptes"></tbody>
-                </table>
-                <p class="aide">Un compte ne peut être supprimé que s’il n’a plus de citation.</p>
+            <div class="carte">
+
+                <nav class="onglets">
+                    <button type="button" data-onglet="citations" class="actif">Citations</button>
+                    <button type="button" data-onglet="comptes">Comptes</button>
+                </nav>
+
+                <div id="vue-citations" class="defilement">
+                    <table class="table-citations">
+                        <thead>
+                            <tr>
+                                <th>Citation</th>
+                                <th>Auteur</th>
+                                <th>Créée par</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="liste-citations"></tbody>
+                    </table>
+                </div>
+
+                <div id="vue-comptes" class="defilement" hidden>
+                    <table class="table-comptes">
+                        <thead>
+                            <tr>
+                                <th>Pseudo</th>
+                                <th>Nom</th>
+                                <th>Prénom</th>
+                                <th>Rôle</th>
+                                <th>Citations</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="liste-comptes"></tbody>
+                    </table>
+                    <p class="aide">Un compte ne peut être supprimé que s’il n’a plus de citation.</p>
+                </div>
+
             </div>
 
         </section>
