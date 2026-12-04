@@ -1,6 +1,6 @@
 -- Base archivecitation (export de démonstration).
--- Même structure, mêmes citations, mêmes pseudos et rôles que la base en ligne.
--- Noms, prénoms et mots de passe des vrais comptes remplacés : voir LISEZMOI.md.
+-- Base importée automatiquement en local à la première ouverture du site.
+-- Noms, prénoms et mots de passe des vrais comptes remplacés : voir README.md.
 -- Réservé au travail en local : ne pas importer sur le serveur en ligne.
 
 CREATE DATABASE IF NOT EXISTS `archivecitation` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
@@ -41,4 +41,19 @@ INSERT INTO `archiveCitation` (`id`, `author`, `creator`, `citation`, `id_compte
 (1, 'Albert Einstein', 'albert_e', 'La vie, c’est comme une bicyclette, il faut avancer pour ne pas perdre l’équilibre.', 1),
 (2, 'Victor Hugo', 'victor_h', 'Même la nuit la plus sombre prendra fin et le soleil se lèvera.', 2),
 (3, 'Marie Curie', 'marie_c', 'Dans la vie, rien n’est à craindre, tout est à comprendre.', 3),
-(4, 'La NASA', 'jujlorl', 'D’un point de vue aérodynamique, il est prouvé qu’en raison de sa taille et de son poids, une abeille ne peut pas voler. Mais l’abeille, elle, ne le sait pas', 5);
+(4, 'La NASA', 'jujlorl', 'D’un point de vue aérodynamique, il est prouvé qu’en raison de sa taille et de son poids, une abeille ne peut pas voler. Mais l’abeille, elle, ne le sait pas', 5),
+(5, 'René Descartes', 'albert_e', 'Je pense, donc je suis.', 1),
+(6, 'Blaise Pascal', 'victor_h', 'Le cœur a ses raisons que la raison ne connaît point.', 2),
+(7, 'Jean de La Fontaine', 'marie_c', 'Rien ne sert de courir ; il faut partir à point.', 3),
+(8, 'Pierre Corneille', 'Mitsoul', 'À vaincre sans péril, on triomphe sans gloire.', 4),
+(9, 'François Rabelais', 'albert_e', 'Science sans conscience n’est que ruine de l’âme.', 1),
+(10, 'Voltaire', 'victor_h', 'Il faut cultiver notre jardin.', 2),
+(11, 'Antoine de Saint-Exupéry', 'marie_c', 'On ne voit bien qu’avec le cœur. L’essentiel est invisible pour les yeux.', 3),
+(12, 'Jean-Jacques Rousseau', 'Mitsoul', 'L’homme est né libre, et partout il est dans les fers.', 4),
+(13, 'Michel de Montaigne', 'albert_e', 'Chaque homme porte la forme entière de l’humaine condition.', 1),
+(14, 'Nicolas Boileau', 'victor_h', 'Ce que l’on conçoit bien s’énonce clairement, et les mots pour le dire arrivent aisément.', 2),
+(15, 'Victor Hugo', 'marie_c', 'Ceux qui vivent, ce sont ceux qui luttent.', 3),
+(16, 'Charles Baudelaire', 'Mitsoul', 'Homme libre, toujours tu chériras la mer !', 4),
+(17, 'Alphonse de Lamartine', 'albert_e', 'Un seul être vous manque, et tout est dépeuplé.', 1),
+(18, 'Guillaume Apollinaire', 'victor_h', 'Vienne la nuit sonne l’heure, les jours s’en vont je demeure.', 2),
+(19, 'Molière', 'marie_c', 'Il faut manger pour vivre et non pas vivre pour manger.', 3);
