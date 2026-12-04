@@ -1,6 +1,6 @@
 # Archive de citations
 
-Site qui fait défiler des citations, avec comptes utilisateurs, profil et interface d'administration.
+Site qui fait défiler des citations, avec une page qui les liste toutes, des comptes utilisateurs, un profil et une interface d'administration.
 
 ## Technologies
 
@@ -22,6 +22,8 @@ Pseudo : `admintest` — mot de passe : `test-fe367e6a`
 
 ## Comment ça marche
 
+L'accueil fait défiler les citations ; le bouton **Toutes les citations** les affiche toutes sur une seule page, sans connexion.
+
 Les pages en JavaScript interrogent les fichiers PHP de `public/api/`, qui lisent et écrivent dans la base. Un utilisateur connecté publie des citations et voit son profil ; un administrateur gère les citations et les comptes.
 
 ## Arborescence
@@ -40,7 +42,7 @@ archiveCitation/
     ├── toutes.html               page avec toutes les citations
     ├── toutes.js                 chargement de la liste complète
     ├── toutes.css                style de la liste
-    ├── style.css                 style de la page d'accueil
+    ├── style.css                 style commun et page d'accueil
     ├── afficher.js               défilement des citations et des fonds
     ├── citations.js              citations de secours si la base ne répond pas
     ├── authentification.js       connexion, inscription, profil, publication
