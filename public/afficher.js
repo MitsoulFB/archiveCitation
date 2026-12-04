@@ -7,10 +7,10 @@ const DELAI_CITATION = 15000;
 // =====================================
 
 const fonds = [
-    "images/fonds/fond1.jpg",
-    "images/fonds/fond2.jpg",
-    "images/fonds/fond3.jpg",
-    "images/fonds/fond4.jpg"
+    "images/fonds/fond1.jpg?v=2",
+    "images/fonds/fond2.jpg?v=2",
+    "images/fonds/fond3.jpg?v=2",
+    "images/fonds/fond4.jpg?v=2"
 ];
 
 let indexFond = 0;
