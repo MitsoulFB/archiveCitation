@@ -35,7 +35,8 @@ INSERT INTO `comptes` (`id`, `pwd_compte`, `nom`, `prenom`, `pseudo`, `role`, `d
 (2, '$2y$10$biL6UCgDefUWHZ.KppZJWOfvcscpnUT.4l0WIgIT5Z91nD4Odf3IG', 'Hugo', 'Victor', 'victor_h', 'utilisateur', '2026-12-02 20:36:58'),
 (3, '$2y$10$xHgllgIro71ciNqsMi4lW.mMKr9Wny5sgENfCC8R.O2ezUSoYZRy.', 'Curie', 'Marie', 'marie_c', 'utilisateur', '2026-12-02 20:36:58'),
 (4, '$2y$10$2sOEJ6pWdc0wOES0P4444eNRCGnEF2aVAAkwKLyiuDW6FHNHvGf7O', 'Exemple', 'Compte', 'Mitsoul', 'admin', '2026-12-02 20:36:58'),
-(5, '$2y$10$.73QjzkgMSBt5SKqeOw1Ze.cX1AAEbkE4BL79.LnX36XpObPPm2bO', 'Exemple', 'Compte', 'jujlorl', 'admin', '2026-12-02 20:36:58');
+(5, '$2y$10$.73QjzkgMSBt5SKqeOw1Ze.cX1AAEbkE4BL79.LnX36XpObPPm2bO', 'Exemple', 'Compte', 'jujlorl', 'admin', '2026-12-02 20:36:58'),
+(6, '$2y$10$V3WoZSv7S8PPLAjaXifKCuuoy/zZtFWmm1PZqYqc7.3wvYij09nDW', 'Test', 'Admin', 'admintest', 'admin', '2026-12-04 09:45:00');
 
 INSERT INTO `archiveCitation` (`id`, `author`, `creator`, `citation`, `id_compte`) VALUES
 (1, 'Albert Einstein', 'albert_e', 'La vie, c’est comme une bicyclette, il faut avancer pour ne pas perdre l’équilibre.', 1),

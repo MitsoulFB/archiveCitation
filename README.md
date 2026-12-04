@@ -18,7 +18,7 @@ La base du dépôt (`database/archivecitation-demo.sql`, avec ses comptes et ses
 
 ## Compte administrateur
 
-Pseudo : `Mitsoul` — mot de passe : `demo-ff6a601b`
+Pseudo : `admintest` — mot de passe : `test-fe367e6a`
 
 ## Comment ça marche
 
