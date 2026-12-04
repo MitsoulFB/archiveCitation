@@ -37,6 +37,9 @@ archiveCitation/
 │   └── ajout-date-creation.sql   mise à jour d'une ancienne base : date des comptes
 └── public/
     ├── index.html                page d'accueil
+    ├── toutes.html               page avec toutes les citations
+    ├── toutes.js                 chargement de la liste complète
+    ├── toutes.css                style de la liste
     ├── style.css                 style de la page d'accueil
     ├── afficher.js               défilement des citations et des fonds
     ├── citations.js              citations de secours si la base ne répond pas

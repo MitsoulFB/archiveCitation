@@ -1,0 +1,68 @@
+/* Page « Toutes les citations » (complète style.css) */
+
+#fond-ecran {
+    background: #151923 url("images/fonds/fond3.jpg") center / cover no-repeat;
+}
+
+.page-liste {
+    justify-content: flex-start;
+    padding-top: 90px;
+}
+
+.page-liste .entete {
+    margin-bottom: 30px;
+}
+
+#etat {
+    margin-bottom: 30px;
+}
+
+#liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+    list-style: none;
+}
+
+#liste li {
+    display: flex;
+}
+
+#liste figure {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 26px 24px;
+
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 15px;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#liste blockquote {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#liste figcaption {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    overflow-wrap: anywhere;
+}
+
+#liste figcaption::before {
+    content: "— ";
+}
