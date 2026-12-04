@@ -6,7 +6,7 @@ Site qui fait défiler des citations, avec une page qui les liste toutes, des co
 
 - **Interface** : HTML, CSS, JavaScript (sans framework)
 - **Serveur** : PHP 8.1 minimum (mysqli), sessions PHP
-- **Base de données** : MySQL / MariaDB
+- **Base de données** : MySQL / MariaDB, avec deux bases : `archivecitation` (citations) et `archivecitation_comptes` (comptes et droits)
 
 ## Lancer le projet avec WampServer
 
@@ -14,7 +14,7 @@ Site qui fait défiler des citations, avec une page qui les liste toutes, des co
 2. Démarrer WampServer.
 3. Ouvrir `http://localhost/archiveCitation/` dans Google Chrome.
 
-La base du dépôt (`database/archivecitation-demo.sql`, avec ses comptes et ses citations) est importée automatiquement à la première ouverture.
+Les deux bases du dépôt (`database/archivecitation-demo.sql`, avec les comptes et les citations) sont importées automatiquement à la première ouverture.
 
 ## Compte administrateur
 
@@ -34,7 +34,8 @@ archiveCitation/
 ├── README.md                     ce document
 ├── .gitignore                    fichiers exclus de Git
 ├── database/
-│   ├── archivecitation-demo.sql  base complète avec données de démonstration
+│   ├── archivecitation-demo.sql  les deux bases avec données de démonstration
+│   ├── separer-comptes.sql       ancienne base : déplace les comptes dans la 2e base
 │   ├── ajout-role.sql            mise à jour d'une ancienne base : rôles
 │   └── ajout-date-creation.sql   mise à jour d'une ancienne base : date des comptes
 └── public/
@@ -51,7 +52,7 @@ archiveCitation/
     ├── admin.js                  actions de l'administration
     ├── images/fonds/             4 images de fond
     └── api/
-        ├── base.php              connexion à la base et création automatique
+        ├── base.php              connexion et création automatique des bases
         ├── citations/
         │   ├── index.php         liste des citations
         │   └── publier.php       publication d'une citation

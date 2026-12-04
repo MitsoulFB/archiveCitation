@@ -48,11 +48,16 @@ try {
     );
 
     $requete->execute();
+    $idCitation = $db->insert_id;
+
+    // Fermeture de la connexion à MySQL
+    $requete->close();
+    $db->close();
 
     repondre([
         'succes' => true,
         'message' => 'Citation publiée avec succès !',
-        'id' => $db->insert_id
+        'id' => $idCitation
     ], 201);
 
 } catch (Throwable $e) {

@@ -8,7 +8,7 @@ if ($id === $idAdmin) {
 }
 
 try {
-    $requete = $db->prepare('DELETE FROM comptes WHERE id = ?');
+    $requete = $db->prepare('DELETE FROM archivecitation_comptes.comptes WHERE id = ?');
     $requete->bind_param('i', $id);
     $requete->execute();
 } catch (mysqli_sql_exception $e) {

@@ -21,7 +21,7 @@ try {
     // Recherche du compte
     $requete = $db->prepare(
         'SELECT id, pseudo, pwd_compte
-         FROM comptes
+         FROM archivecitation_comptes.comptes
          WHERE pseudo = ?
          LIMIT 1'
     );

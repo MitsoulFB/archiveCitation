@@ -1,3 +1,4 @@
+-- Ancienne base uniquement. Si les comptes sont déjà dans archivecitation_comptes, choisir cette base.
 -- Interface d'administration : à exécuter UNE seule fois par base,
 -- dans phpMyAdmin (base archivecitation, onglet SQL).
 ALTER TABLE comptes

@@ -11,7 +11,7 @@ $idAdmin = (int) $_SESSION['compte']['id'];
 
 // Le rôle est relu dans la base à chaque demande.
 try {
-    $requete = $db->prepare('SELECT role FROM comptes WHERE id = ?');
+    $requete = $db->prepare('SELECT role FROM archivecitation_comptes.comptes WHERE id = ?');
     $requete->bind_param('i', $idAdmin);
     $requete->execute();
     $compte = $requete->get_result()->fetch_assoc();

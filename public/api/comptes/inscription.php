@@ -41,7 +41,7 @@ try {
 
     // Création du compte
     $requete = $db->prepare(
-        'INSERT INTO comptes (nom, prenom, pseudo, pwd_compte)
+        'INSERT INTO archivecitation_comptes.comptes (nom, prenom, pseudo, pwd_compte)
          VALUES (?, ?, ?, ?)'
     );
 

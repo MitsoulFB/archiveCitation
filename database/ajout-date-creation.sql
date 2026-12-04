@@ -1,3 +1,4 @@
+-- Ancienne base uniquement. Si les comptes sont déjà dans archivecitation_comptes, choisir cette base.
 -- Profil utilisateur : à exécuter UNE seule fois sur une base existante,
 -- dans phpMyAdmin (base archivecitation, onglet SQL).
 -- Les comptes déjà créés gardent une date inconnue (NULL).

@@ -1,13 +1,14 @@
--- Base archivecitation (export de démonstration).
+-- Bases archivecitation (citations) et archivecitation_comptes (comptes et rôles).
 -- Base importée automatiquement en local à la première ouverture du site.
 -- Noms, prénoms et mots de passe des vrais comptes remplacés : voir README.md.
 -- Réservé au travail en local : ne pas importer sur le serveur en ligne.
 
+CREATE DATABASE IF NOT EXISTS `archivecitation_comptes` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 CREATE DATABASE IF NOT EXISTS `archivecitation` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE `archivecitation`;
 SET NAMES utf8mb4;
 
-CREATE TABLE `comptes` (
+CREATE TABLE `archivecitation_comptes`.`comptes` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `pwd_compte` varchar(255) NOT NULL,
   `nom` varchar(100) NOT NULL,
@@ -27,10 +28,10 @@ CREATE TABLE `archiveCitation` (
   `id_compte` int(11) NOT NULL,
   PRIMARY KEY (`id`),
   KEY `fk_citation_compte` (`id_compte`),
-  CONSTRAINT `fk_citation_compte` FOREIGN KEY (`id_compte`) REFERENCES `comptes` (`id`) ON UPDATE CASCADE
+  CONSTRAINT `fk_citation_compte` FOREIGN KEY (`id_compte`) REFERENCES `archivecitation_comptes`.`comptes` (`id`) ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
-INSERT INTO `comptes` (`id`, `pwd_compte`, `nom`, `prenom`, `pseudo`, `role`, `date_creation`) VALUES
+INSERT INTO `archivecitation_comptes`.`comptes` (`id`, `pwd_compte`, `nom`, `prenom`, `pseudo`, `role`, `date_creation`) VALUES
 (1, '$2y$10$Z5C/qizqOQhZ9/OKvsV.NuzGz1bmhnl1CnTVYLGTyfsIdjq.PqspO', 'Einstein', 'Albert', 'albert_e', 'utilisateur', '2026-12-02 20:36:58'),
 (2, '$2y$10$biL6UCgDefUWHZ.KppZJWOfvcscpnUT.4l0WIgIT5Z91nD4Odf3IG', 'Hugo', 'Victor', 'victor_h', 'utilisateur', '2026-12-02 20:36:58'),
 (3, '$2y$10$xHgllgIro71ciNqsMi4lW.mMKr9Wny5sgENfCC8R.O2ezUSoYZRy.', 'Curie', 'Marie', 'marie_c', 'utilisateur', '2026-12-02 20:36:58'),

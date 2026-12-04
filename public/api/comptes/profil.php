@@ -11,7 +11,7 @@ $id = (int) $_SESSION['compte']['id'];
 function lireCompte(mysqli $db, int $id, string $colonnesDate): ?array
 {
     $requete = $db->prepare(
-        "SELECT nom, prenom, pseudo, $colonnesDate FROM comptes WHERE id = ?"
+        "SELECT nom, prenom, pseudo, $colonnesDate FROM archivecitation_comptes.comptes WHERE id = ?"
     );
     $requete->bind_param('i', $id);
     $requete->execute();

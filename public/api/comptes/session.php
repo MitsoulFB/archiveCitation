@@ -6,7 +6,7 @@ if (isset($_SESSION['compte'])) {
     $admin = false;
 
     try {
-        $requete = $db->prepare('SELECT role FROM comptes WHERE id = ?');
+        $requete = $db->prepare('SELECT role FROM archivecitation_comptes.comptes WHERE id = ?');
         $requete->bind_param('i', $_SESSION['compte']['id']);
         $requete->execute();
         $admin = ($requete->get_result()->fetch_assoc()['role'] ?? '') === 'admin';
